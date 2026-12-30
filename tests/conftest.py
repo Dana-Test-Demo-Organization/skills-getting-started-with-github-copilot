@@ -1,0 +1,13 @@
+from copy import deepcopy
+
+import pytest
+from fastapi.testclient import TestClient
+
+from src import app as app_module
+
+
+@pytest.fixture
+def client(monkeypatch):
+    """Test client backed by a fresh copy of the activities for each test"""
+    monkeypatch.setattr(app_module, "activities", deepcopy(app_module.activities))
+    return TestClient(app_module.app)
